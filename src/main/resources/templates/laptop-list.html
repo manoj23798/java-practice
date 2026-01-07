@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Stock Management</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+
+<body>
+    <div th:replace="~{index :: nav}"></div>
+    <!-- Assuming explicit nav copy if not replaced, but here I will just re-add nav for simplicity as I didn't make a fragment file -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">Laptop System</a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link active" href="/laptops">Laptops (Stock)</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/sales">Sales</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/reports/ending-stock">Ending Report</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/reports/opening-stock">Opening Report</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <h2>Stock Details</h2>
+        <a href="/laptops/new" class="btn btn-primary mb-3">Add New Laptop</a>
+
+        <table class="table table-striped table-bordered">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Brand</th>
+                    <th>Model</th>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                    <th>Created Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="laptop : ${laptops}">
+                    <td th:text="${laptop.id}"></td>
+                    <td th:text="${laptop.brand}"></td>
+                    <td th:text="${laptop.model}"></td>
+                    <td th:text="${laptop.stockQuantity}"></td>
+                    <td th:text="${laptop.price}"></td>
+                    <td th:text="${laptop.createdDate}"></td>
+                    <td>
+                        <a th:href="@{/laptops/edit/{id}(id=${laptop.id})}" class="btn btn-warning btn-sm">Edit</a>
+                        <a th:href="@{/laptops/delete/{id}(id=${laptop.id})}" class="btn btn-danger btn-sm"
+                            onclick="return confirm('Are you sure?');">Delete</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+
+</html>
